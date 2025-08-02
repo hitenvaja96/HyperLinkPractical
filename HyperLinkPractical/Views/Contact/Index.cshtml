@@ -1,0 +1,83 @@
+﻿@model ContactViewModel
+
+@{
+	ViewData["Title"] = "Load Contacts";
+}
+
+<h2>Load Contacts</h2>
+
+@if (TempData["Success"] != null)
+{
+	<div class="alert alert-success">@TempData["Success"]</div>
+}
+
+@if (TempData["Error"] != null)
+{
+	<div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<form asp-action="Load" method="post">
+	<h4>Paste API JSON Inputs</h4>
+	<div class="form-group">
+		<label for="MappingJsonType">Mapping JSON Type</label>
+		<select class="form-select" id="MappingJsonType" name="MappingJsonType" aria-label="Default select example">
+			<option value="API 1" selected>API 1</option>
+			<option value="API 2">API 2</option>
+		</select>
+	</div>
+	<div class="form-group">
+		<label for="MappingJson">Mapping JSON</label>
+		<textarea class="form-control" id="MappingJson" name="MappingJson" rows="6" placeholder="Paste JSON here">@Model.MappingJson</textarea>
+	</div>
+
+	<hr />
+
+	<h4>Criteria</h4>
+	<div class="form-group">
+		<label for="JoiningDateCriteria">Joining Date Criteria</label>
+		<input type="date" class="form-control" id="JoiningDateCriteria" name="JoiningDateCriteria" value="@Model.JoiningDateCriteria.ToString("yyyy-MM-dd")" />
+	</div>
+
+	<div class="form-group">
+		<label>Member Types for IsMember = true (hold CTRL to select multiple)</label>
+		<select class="form-control" name="MemberTypesForIsMember" multiple size="4">
+			@foreach (var mt in Model.MemberTypesForIsMember)
+			{
+				var selected = Model.MemberTypesForIsMember.Contains(mt) ? "selected" : "";
+				<option value="@mt" selected>@mt</option>
+			}
+		</select>
+	</div>
+
+	<button type="submit" class="btn btn-primary">Load</button>
+</form>
+
+<table class="table">
+	<thead>
+		<tr>
+			<th scope="col">First Name</th>
+			<th scope="col">Last Name</th>
+			<th scope="col">Email</th>
+			<th scope="col">Status</th>
+			<th scope="col">Joining Date</th>
+			<th scope="col">Member Type</th>
+			<th scope="col">Job Title</th>
+			<th scope="col">Is Member</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var c in Model.Contacts)
+		{
+			<tr>
+				<td>@c.FirstName</td>
+				<td>@c.LastName</td>
+				<td>@c.EmailAddress</td>
+				<td>@c.Status</td>
+				<td>@c.JoiningDate.ToShortDateString()</td>
+				<td>@c.MemberType</td>
+				<td>@c.JobTitle</td>
+				<td>@c.IsMember</td>
+			</tr>
+		}
+	</tbody>
+</table>
